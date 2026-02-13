@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Order-level fact table with financial and customer data"
+    columns:
+      - name: order_key
+        tests:
+          - unique
+          - not_null
+      - name: customer_key
+        tests:
+          - not_null
+      - name: status_code
+        tests:
+          - accepted_values:
+              values: ['O', 'F', 'P']
+      - name: gross_revenue
+        tests:
+          - not_null
+      - name: on_time_pct
+        tests:
+          - not_null
+
+  - name: fct_order_items
+    description: "Line item level fact table with product and supplier data"
+    columns:
+      - name: order_key
+        tests:
+          - not_null
+      - name: part_key
+        tests:
+          - not_null
+      - name: supplier_key
+        tests:
+          - not_null
+      - name: quantity
+        tests:
+          - not_null
+      - name: extended_price
+        tests:
+          - not_null
+
+  - name: dim_customers
+    description: "Customer dimension with lifetime metrics"
+    columns:
+      - name: customer_key
+        tests:
+          - unique
+          - not_null
+      - name: market_segment
+        tests:
+          - accepted_values:
+              values: ['AUTOMOBILE', 'BUILDING', 'FURNITURE', 'HOUSEHOLD', 'MACHINERY']
+      - name: customer_value_tier
+        tests:
+          - accepted_values:
+              values: ['Platinum', 'Gold', 'Silver', 'Bronze']
+
+  - name: dim_suppliers
+    description: "Supplier dimension with performance metrics"
+    columns:
+      - name: supplier_key
+        tests:
+          - unique
+          - not_null
+      - name: supplier_tier
+        tests:
+          - accepted_values:
+              values: ['Strategic', 'Preferred', 'Approved', 'Standard']

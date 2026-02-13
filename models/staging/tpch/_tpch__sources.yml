@@ -1,0 +1,171 @@
+version: 2
+
+sources:
+  - name: tpch
+    database: SNOWFLAKE_SAMPLE_DATA
+    schema: TPCH_SF10
+    description: "TPC-H benchmark dataset at scale factor 10 from Snowflake sample data"
+    tables:
+      - name: ORDERS
+        description: "All customer orders"
+        columns:
+          - name: O_ORDERKEY
+            description: "Primary key for orders"
+            tests:
+              - unique
+              - not_null
+          - name: O_CUSTKEY
+            description: "Foreign key to customer"
+            tests:
+              - not_null
+          - name: O_ORDERSTATUS
+            description: "Order status: O=Open, F=Fulfilled, P=Pending"
+          - name: O_TOTALPRICE
+            description: "Total price of the order"
+          - name: O_ORDERDATE
+            description: "Date the order was placed"
+          - name: O_ORDERPRIORITY
+            description: "Priority: 1-URGENT, 2-HIGH, 3-MEDIUM, 4-NOT SPECIFIED, 5-LOW"
+          - name: O_CLERK
+            description: "Clerk who processed the order"
+          - name: O_SHIPPRIORITY
+            description: "Shipping priority"
+          - name: O_COMMENT
+            description: "Order comments"
+
+      - name: LINEITEM
+        description: "Line items for each order"
+        columns:
+          - name: L_ORDERKEY
+            description: "Foreign key to orders"
+            tests:
+              - not_null
+          - name: L_PARTKEY
+            description: "Foreign key to part"
+          - name: L_SUPPKEY
+            description: "Foreign key to supplier"
+          - name: L_LINENUMBER
+            description: "Line number within the order"
+          - name: L_QUANTITY
+            description: "Quantity ordered"
+          - name: L_EXTENDEDPRICE
+            description: "Extended price (quantity * part price)"
+          - name: L_DISCOUNT
+            description: "Discount applied (0.00 to 0.10)"
+          - name: L_TAX
+            description: "Tax rate applied"
+          - name: L_RETURNFLAG
+            description: "Return flag: R=Returned, A=Accepted, N=None"
+          - name: L_LINESTATUS
+            description: "Line status: O=Open, F=Fulfilled"
+          - name: L_SHIPDATE
+            description: "Date item was shipped"
+          - name: L_COMMITDATE
+            description: "Committed delivery date"
+          - name: L_RECEIPTDATE
+            description: "Date item was received"
+          - name: L_SHIPINSTRUCT
+            description: "Shipping instructions"
+          - name: L_SHIPMODE
+            description: "Shipping mode: AIR, MAIL, RAIL, REG AIR, SHIP, TRUCK, FOB"
+
+      - name: CUSTOMER
+        description: "Customer master data"
+        columns:
+          - name: C_CUSTKEY
+            description: "Primary key for customer"
+            tests:
+              - unique
+              - not_null
+          - name: C_NAME
+            description: "Customer name"
+          - name: C_ADDRESS
+            description: "Customer address"
+          - name: C_NATIONKEY
+            description: "Foreign key to nation"
+          - name: C_PHONE
+            description: "Customer phone number"
+          - name: C_ACCTBAL
+            description: "Customer account balance"
+          - name: C_MKTSEGMENT
+            description: "Market segment: AUTOMOBILE, BUILDING, FURNITURE, HOUSEHOLD, MACHINERY"
+          - name: C_COMMENT
+            description: "Customer comments"
+
+      - name: PART
+        description: "Parts catalog"
+        columns:
+          - name: P_PARTKEY
+            description: "Primary key for part"
+            tests:
+              - unique
+              - not_null
+          - name: P_NAME
+            description: "Part name"
+          - name: P_MFGR
+            description: "Manufacturer"
+          - name: P_BRAND
+            description: "Brand"
+          - name: P_TYPE
+            description: "Part type"
+          - name: P_SIZE
+            description: "Part size"
+          - name: P_CONTAINER
+            description: "Container type"
+          - name: P_RETAILPRICE
+            description: "Retail price"
+
+      - name: SUPPLIER
+        description: "Supplier master data"
+        columns:
+          - name: S_SUPPKEY
+            description: "Primary key for supplier"
+            tests:
+              - unique
+              - not_null
+          - name: S_NAME
+            description: "Supplier name"
+          - name: S_ADDRESS
+            description: "Supplier address"
+          - name: S_NATIONKEY
+            description: "Foreign key to nation"
+          - name: S_PHONE
+            description: "Supplier phone"
+          - name: S_ACCTBAL
+            description: "Supplier account balance"
+
+      - name: PARTSUPP
+        description: "Part-supplier relationship and pricing"
+        columns:
+          - name: PS_PARTKEY
+            description: "Foreign key to part"
+          - name: PS_SUPPKEY
+            description: "Foreign key to supplier"
+          - name: PS_AVAILQTY
+            description: "Available quantity in stock"
+          - name: PS_SUPPLYCOST
+            description: "Cost to supply the part"
+
+      - name: NATION
+        description: "Nation reference data"
+        columns:
+          - name: N_NATIONKEY
+            description: "Primary key for nation"
+            tests:
+              - unique
+              - not_null
+          - name: N_NAME
+            description: "Nation name"
+          - name: N_REGIONKEY
+            description: "Foreign key to region"
+
+      - name: REGION
+        description: "Region reference data"
+        columns:
+          - name: R_REGIONKEY
+            description: "Primary key for region"
+            tests:
+              - unique
+              - not_null
+          - name: R_NAME
+            description: "Region name: AFRICA, AMERICA, ASIA, EUROPE, MIDDLE EAST"
